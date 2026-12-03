@@ -17,4 +17,4 @@ npm ci
 k6 run -u 5 -d 15s smoke.ts
 ```
 
-Отчёт по полноценному тесту находится в (REPORT.md)[REPORT.md]
+Отчёт по полноценному тесту находится в [REPORT.md](REPORT.md)
