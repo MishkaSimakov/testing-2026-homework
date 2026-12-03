@@ -11,20 +11,10 @@ npm ci
 
 ## smoke-тест
 
-Согласно шагу 1 инструкции я написал `smoke.ts`. Чтобы его запустить, достаточно выполнить:
+Для запуска smoke-test достаточно выполнить:
 
 ```shell
 k6 run -u 5 -d 15s smoke.ts
 ```
 
-Приложение успешно проходит его (`http_req_failed: 0.00%  0 out of 28907`), но использование процессора и памяти сильно
-возрастают:
-
-```
-CONTAINER ID   NAME         CPU %     MEM USAGE / LIMIT   MEM %     NET I/O        BLOCK I/O   PIDS
-b14fd0c4718b   quickpizza   50.84%    20.94MiB / 512MiB   4.09%     8MB / 26.3MB   0B / 0B     6
-```
-
-## Основной сценарий
-
-
+Отчёт по полноценному тесту находится в (REPORT.md)[REPORT.md]
