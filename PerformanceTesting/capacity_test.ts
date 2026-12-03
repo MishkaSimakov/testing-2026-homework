@@ -6,24 +6,39 @@ import {getHeaders, getJsonField, getRandomPizzaParameters, getRandomPizzaRating
 
 const httpDurationThreshold = ['p(95)<150', 'p(99)<300'];
 
+const LEVELS = [12, 24, 48, 96];
+
+function stepStages(scale: number) {
+    const stages = [];
+
+    for (const level of LEVELS) {
+        stages.push({duration: '15s', target: level * scale});
+        stages.push({duration: '1m', target: level * scale});
+    }
+
+    return stages;
+}
+
 export const options: Options = {
     scenarios: {
-        read: {
-            executor: 'constant-arrival-rate',
+        readers: {
+            executor: 'ramping-arrival-rate',
             exec: 'read',
-            rate: 40,
-            preAllocatedVUs: 2,
-            maxVUs: 4,
-            duration: '15s'
+            startRate: 0,
+            timeUnit: '1s',
+            preAllocatedVUs: 25,
+            maxVUs: 200,
+            stages: stepStages(1),
         },
-        write: {
-            executor: 'constant-arrival-rate',
+        writers: {
+            executor: 'ramping-arrival-rate',
             exec: 'write',
-            rate: 10,
-            preAllocatedVUs: 2,
-            maxVUs: 4,
-            duration: '15s'
-        }
+            startRate: 0,
+            timeUnit: '1s',
+            preAllocatedVUs: 25,
+            maxVUs: 200,
+            stages: stepStages(0.25),
+        },
     },
     thresholds: {
         http_req_duration: httpDurationThreshold,
@@ -126,7 +141,7 @@ export function write(data: SetupData) {
             "response has valid id": (r) => {
                 const pizza = getJsonField(r, "pizza");
 
-                if (typeof pizza !== "object" || !("id" in pizza)) {
+                if (!pizza || typeof pizza !== "object" || !("id" in pizza)) {
                     return false;
                 }
 
@@ -134,7 +149,7 @@ export function write(data: SetupData) {
             }
         });
 
-        pizzaId = getJsonField(res, "pizza").id as number;
+        pizzaId = getJsonField(res, "pizza")?.id as number;
     });
 
     if (pizzaId === undefined) {

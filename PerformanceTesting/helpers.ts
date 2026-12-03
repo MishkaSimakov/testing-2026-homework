@@ -1,11 +1,16 @@
 export function getJsonField(response: any, field: string): any {
-    const json = response.json();
+    try {
+        const json = response.json();
 
-    if (typeof json !== "object" || !(field in json)) {
+
+        if (typeof json !== "object" || !(field in json)) {
+            return null;
+        }
+
+        return json[field];
+    } catch (e) {
         return null;
     }
-
-    return json[field];
 }
 
 export function getHeaders(token: string) {
