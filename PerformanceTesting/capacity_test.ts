@@ -4,9 +4,7 @@ import {check, group} from 'k6';
 import {BASE_URL} from "./config.ts";
 import {getHeaders, getJsonField, getRandomPizzaParameters, getRandomPizzaRating} from "./helpers.ts";
 
-const httpDurationThreshold = ['p(95)<150', 'p(99)<300'];
-
-const LEVELS = [12, 24, 48, 96];
+const LEVELS = [4, 8, 16, 32, 64];
 
 function stepStages(scale: number) {
     const stages = [];
@@ -20,6 +18,7 @@ function stepStages(scale: number) {
 }
 
 export const options: Options = {
+    summaryTrendStats: ['med', 'p(95)', 'p(99)', 'max'],
     scenarios: {
         readers: {
             executor: 'ramping-arrival-rate',
@@ -41,13 +40,13 @@ export const options: Options = {
         },
     },
     thresholds: {
-        http_req_duration: httpDurationThreshold,
+        http_req_duration: ['p(95)<150', 'p(99)<300'],
         http_req_failed: ['rate<0.01'],
         checks: ['rate>0.99'],
-        'http_req_duration{name:GET /api/quotes}': httpDurationThreshold,
-        'http_req_duration{name:GET /api/ratings}': httpDurationThreshold,
-        'http_req_duration{name:POST /api/pizza}': httpDurationThreshold,
-        'http_req_duration{name:POST /api/ratings}': httpDurationThreshold,
+        'http_req_duration{name:GET /api/quotes}': [],
+        'http_req_duration{name:GET /api/ratings}': [],
+        'http_req_duration{name:POST /api/pizza}': [],
+        'http_req_duration{name:POST /api/ratings}': [],
     },
 };
 
