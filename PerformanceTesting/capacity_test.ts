@@ -9,16 +9,20 @@ const httpDurationThreshold = ['p(95)<150', 'p(99)<300'];
 export const options: Options = {
     scenarios: {
         read: {
-            executor: 'per-vu-iterations',
+            executor: 'constant-arrival-rate',
             exec: 'read',
-            iterations: 20,
-            maxDuration: '1h30m',
+            rate: 40,
+            preAllocatedVUs: 2,
+            maxVUs: 4,
+            duration: '15s'
         },
         write: {
-            executor: 'per-vu-iterations',
+            executor: 'constant-arrival-rate',
             exec: 'write',
-            iterations: 20,
-            maxDuration: '1h30m',
+            rate: 10,
+            preAllocatedVUs: 2,
+            maxVUs: 4,
+            duration: '15s'
         }
     },
     thresholds: {
