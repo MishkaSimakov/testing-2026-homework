@@ -62,10 +62,18 @@ npm run report:open
 Для создания отчётности я привязал allure к библиотеке тестирования vitest в файле `vitest.config.ts`:
 
 ```json
-reporters: [
-  'verbose',
-  ['allure-vitest/reporter', {resultsDir: 'allure-results'}],
-],
+{
+  reporters: [
+    'verbose',
+    [
+      'allure-vitest/reporter',
+      {
+        resultsDir: 'allure-results'
+      }
+    ]
+  ]
+}
 ```
 
-Во время запуска тестов vitest пишет в командную строку и в папку allure-results. Затем команда `allure open allure-report` генерирует и отображает отчёт на основе этих результатов.
+Во время запуска тестов vitest пишет в командную строку и в папку allure-results. Затем команда
+`allure open allure-report` генерирует и отображает отчёт на основе этих результатов.
